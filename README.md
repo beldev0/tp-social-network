@@ -1,73 +1,56 @@
-
-```
 # Réseau Social Académique
 
-Ce projet est un réseau social privé conçu pour les étudiants (partage de posts, messagerie, liste d'amis) avec un espace d'administration complet pour gérer et modérer la communauté.
+Une plateforme communautaire privée dédiée aux échanges entre étudiants, intégrant un fil d'actualité, une messagerie en temps réel, la gestion d'un réseau de contacts et un espace d'administration.
 
 ---
 
-## 📝 Description et Fonctionnement
+## Description & Fonctionnement
 
-L'application est coupée en deux espaces distincts :
+Le projet s'organise autour de deux portails :
 
-### 1. L'Espace Étudiant
-* **Fil d'actualité :** Permet de publier des messages, de liker les posts des autres et de cliquer dessus pour lire ou ajouter des commentaires.
-* **Système d'amis :** Permet de chercher des camarades dans l'annuaire et de leur envoyer des invitations. Devenir amis débloque la messagerie.
-* **Messagerie privée :** Permet de discuter en direct avec ses amis et de s'envoyer des textes ou des images sans rafraîchir la page.
+### 1. Espace Étudiant
+* **Publications :** Rédaction de messages, mentions *J'aime* et commentaires sous chaque post.
+* **Contacts :** Recherche dans l'annuaire étudiant et gestion des demandes d'amis permettant d'ouvrir l'accès au chat.
+* **Messagerie :** Envoi instantané de messages texte et d'images entre contacts acceptés.
 
-### 2. Le Back-Office (Administration)
-* **Modérateurs :** Accèdent à un tableau de bord avec les statistiques du site, peuvent supprimer les publications inappropriées et bannir les comptes problématiques.
-* **Administrateurs :** Ont les mêmes droits que les modérateurs, mais peuvent en plus créer de nouveaux comptes pour le staff (Modos et Admins).
+### 2. Espace Administration
+* **Modération :** Consultation des statistiques, retrait des publications inappropriées et suspension de comptes.
+* **Super-administration :** Gestion globale incluant la création des accès modérateurs et administrateurs.
 
 ---
 
-## 👥 Membres du Groupe et Tâches
+## Équipe & Contributions
 
-* **ZANNOU Charbel** (Team Lead) : Développement de tout le frontend et du système de gestion des amis.
-* **GANDAHO Immaculée** : Développement du Back-Office (Administration) et de la page de profil personnel.
-* **MESSANVI Sarah** : Développement de la page d'accueil et de la gestion du flux d'articles.
-* **DOHETO Christelle** : Développement du module de chat et du système d'authentification (connexion/inscription).
+* **ZANNOU Charbel** *(Team Lead)* : Architecture frontend et module de gestion des contacts.
+* **GANDAHO Immaculée** : Portail d'administration et profil utilisateur.
+* **MESSANVI Sarah** : Page d'accueil et affichage des publications.
+* **DOHETO Christelle** : Messagerie instantanée et authentification.
+
 ---
 
-## 🛠️ Installation et Lancement
+## Installation & Démarrage
 
-Après avoir cloné le projet, suivez ces étapes pour lancer l'application localement.
+### 1. Configuration SMTP (Envoi des codes par email)
+1. Activez la validation en deux étapes sur votre compte Google et créez un **Mot de passe d'application** (16 caractères).
+2. Créez un fichier `.env` dans le dossier `backend` :
 
-### 1. Configuration des Variables d'Environnement (SMTP Google)
-Pour que l'envoi des codes de vérification par email fonctionne, vous devez configurer un mot de passe d'application Google.
-
-1. Rendez-vous sur votre compte Google (**Mon Compte**).
-2. Allez dans l'onglet **Sécurité**.
-3. Activez la **Validation en deux étapes** si ce n'est pas déjà fait.
-4. Dans la barre de recherche de votre compte Google, tapez **Mots de passe d'application** (*App passwords*).
-5. Donnez un nom à l'application (ex: `Reseau Social`) et cliquez sur **Créer**.
-6. Copiez le code à 16 caractères généré par Google.
-7. Allez dans le dossier `backend`, créez ou ouvrez le fichier `.env` et remplissez-le ainsi :
-   ```env
-   SMTP_USER=votre_adresse_gmail@gmail.com
-   SMTP_PASS=votre_code_a_16_caracteres_sans_espaces
+```env
+SMTP_USER=votre.email@gmail.com
+SMTP_PASS=votre_mot_de_passe_application
 ```
 
 ### 2. Lancement du Backend (Docker)
 
-1. Ouvrez votre terminal et accédez au dossier backend :
 ```bash
 cd backend
-
-```
-
-
-2. Lancez les conteneurs Docker en arrière-plan :
-```bash
 docker compose up -d --build
-
 ```
 
+### 3. Initialisation de la Base de Données
+Connectez-vous à **PhpMyAdmin**, sélectionnez la base `social_network`, ouvrez l'onglet **SQL** et exécutez le script ci-dessous :
 
-
-### 3. Configuration de la Base de Données
-
-Connectez-vous sur **PhpMyAdmin**, sélectionnez la base de données `social_network`, allez dans l'onglet **SQL** et exécutez le script suivant pour créer toutes les tables indispensables :
+<details>
+<summary>Afficher le script SQL de création des tables</summary>
 
 ```sql
 -- 1. TABLE DES UTILISATEURS
@@ -155,47 +138,23 @@ CREATE TABLE IF NOT EXISTS `verification_codes` (
   `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
 ```
+
+</details>
 
 ### 4. Lancement du Frontend (React)
 
-1. Ouvrez un nouveau terminal et accédez au dossier frontend :
 ```bash
 cd frontend
-
-```
-
-
-2. Installez les packages Node :
-```bash
 npm install
-
-```
-
-
-3. Démarrez l'application en mode développement :
-```bash
 npm run dev
-
 ```
-
-
 
 ---
 
-## 🔗 Liens d'accès Rapides
+## Accès Locaux
 
-### 👥 Espace Étudiant & Staff
-
-* **Réseau Social (Espace Client) :** [http://localhost:5173](https://www.google.com/search?q=http://localhost:5173)
-* **Portail d'Administration (Back-Office) :** [http://localhost:5173/admin-login/](https://www.google.com/search?q=http://localhost:5173/admin-login/)
-
-### ⚙️ Serveur & Données
-
-* **API Backend (PHP) :** [http://localhost](https://www.google.com/search?q=http://localhost)
-* **Gestionnaire de BDD (PhpMyAdmin) :** [http://localhost:8080](https://www.google.com/search?q=http://localhost:8080)
-* *Hôte :* `db`
-* *Utilisateur :* `beldev`
-* *Mot de passe :* `dev`
-```
+* **Espace Étudiant :** `http://localhost:5173`
+* **Portail Administration :** `http://localhost:5173/admin-login/`
+* **API Backend (PHP) :** `http://localhost`
+* **PhpMyAdmin :** `http://localhost:8080` *(Hôte : `db` | Utilisateur : `beldev` | Mot de passe : `dev`)*
