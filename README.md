@@ -1,6 +1,5 @@
-Voici le fichier `README.md` parfaitement nettoyé, restructuré avec la nouvelle section **Liens d'accès rapides** intégrée et prête à être enregistrée à la racine de ton projet.
 
-```markdown
+```
 # Réseau Social Académique
 
 Ce projet est un réseau social privé conçu pour les étudiants (partage de posts, messagerie, liste d'amis) avec un espace d'administration complet pour gérer et modérer la communauté.
